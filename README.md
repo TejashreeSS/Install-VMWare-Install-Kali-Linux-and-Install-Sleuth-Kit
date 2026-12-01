@@ -1,6 +1,6 @@
 # Install-VMWare-Install-Kali-Linux-and-Install-Sleuth-Kit
-### Name:
-### Reg No:
+### Name: Tejashree S S
+### Reg No: 212224100058
 ## AIM:
 
 To install VMware, set up Kali Linux as a virtual machine, and install Sleuth Kit for digital forensic analysis.
@@ -44,14 +44,17 @@ To install VMware, set up Kali Linux as a virtual machine, and install Sleuth Ki
 
 ## OUTPUT:
 **VIRTUAL BOX:**
+<img width="1805" height="1007" alt="image" src="https://github.com/user-attachments/assets/804e4346-1612-486b-b00c-a8118e1f2774" />
 
 
 **KALI LINUX:**
 
+<img width="1111" height="654" alt="image" src="https://github.com/user-attachments/assets/bc4e6510-0704-4b6d-ae3b-0830720ff880" />
 
 
 **SLEUTH-KIT:**
 
+<img width="1280" height="800" alt="image" src="https://github.com/user-attachments/assets/7c9908ac-5579-4b45-9d35-cbbbd46f9945" />
 
 
 ## RESULT:
