@@ -1,90 +1,64 @@
-# EX - 02 Analysis of the Disk Structure using Sleuth Kit
-## NAME: Tejashree S S
-## REG NO: 212224100058
+# Ex - 01 - Install VMWare, Install Kali Linux and Install Sleuth Kit.
+### Name: TEJASHREE SS
+### Reg No: 212224100058
 ## AIM:
-To analyze the disk structure of a given disk image using Sleuth Kit tools in Kali Linux.
 
-## REQUIREMENTS
-- **Operating System**: Windows 10/11 or Kali Linux
-- **Tools**:  
-  - [The Sleuth Kit for Windows](https://sleuthkit.org/)  
-  - Optional GUI: [Autopsy Forensic Browser](https://www.autopsy.com/)
-- **Test Data**: Disk image file (`disk.dd`, `disk.img`, `.E01`)
+To install VMware, set up Kali Linux as a virtual machine, and install Sleuth Kit for digital forensic analysis.
 
-## ARCHITECTURE DIAGRAM
-```mermaid
-flowchart TD
-    A[Disk Image / Physical Disk] --> B[mmls - Partition Analysis]
-    B --> C[fsstat - File System Metadata]
-    C --> D[fls - File Listing]
-    D --> E[icat - File Recovery]
-    E --> F[Recovered Data / Metadata Report]
-```
-## DESIGN STEPS:
-### Step 1:
-- Obtain or create a disk image file (e.g., disk.dd) to analyze.
-- Open the terminal in Kali Linux.
+## **Design Steps:**
 
-### Step 2:
-Use Sleuth Kit tools like:
- - mmls → Examine the partition layout.
- - fsstat → View file system details.
- - fls → Get file listing.
- - icat → Recover files using inode numbers.
-### Step 3:
-Interpret the output to understand:
- - Partition table layout
- - File system metadata (block size, creation time, etc.)
- - Deleted and allocated files
- - Inode-based file recovery
+### **Step 1: Install  VirtualBox**
 
+### **Installation Steps:**
+1. Download the **Windows hosts** `.exe` file from the official VirtualBox website.  
+2. Run the installer and follow the on-screen instructions.  
+3. Once installed, launch VirtualBox to verify the installation.
+
+
+### **Step 2: Install Kali Linux on VirtualBox**
+🔗 **Download Kali Linux VM**: [Click Here](https://www.kali.org/get-kali/#kali-virtual-machines)  
+
+### **Installation Steps:**
+1. Download the Kali Linux ISO file.Open VirtualBox, click New, enter "Kali Linux", select Type: Linux and Version: Debian (64-bit).  
+2. Set RAM to at least 4GB ,Set disk storage to at least 30GB, choose Dynamically Allocated or Fixed Size, and create the VM. 
+3. Go to Settings > Storage, click Empty under Controller: IDE. 
+4. Select Graphical Install, follow the prompts to set language, location, username, and password.
+5. Choose Partitioning Method (Guided - Use Entire Disk) and wait for installation to complete.
+
+
+### **Step 3: Install Sleuth Kit (CLI-based Forensic Tools)**
+🔗 **Download Sleuth Kit**: [Click Here](https://sleuthkit.org/download.php)  
+
+### **Installation Steps:**
+1. Download the **Windows ZIP package** from the official website.  
+2. Extract the ZIP folder and move it to a suitable directory (e.g., `C:\sleuthkit`).  
+3. Add the **bin folder** to Windows PATH:
+   - Open **Control Panel** → **System** → **Advanced System Settings**.  
+   - Click **Environment Variables** → Edit **Path**.  
+   - Add the Sleuth Kit `bin` folder path and save changes.  
+4. Verify installation by running:
+   ```sh
+   fls -version
+   
 ## PROGRAM:
-Sleuth Kit Disk Analysis Commands
-### Partition Analysis
-```bash
-mmls disk.dd
-```
-### File System Metadata
-```bash
-fsstat -o 2048 disk.dd
-```
-### File Listing
-```bash
-fls -o 2048 disk.dd
-```
-### File Recovery
-```bash
-icat -o 2048 disk.dd 4 > recovered_file.txt
-```
-- Recovers the file associated with inode 4.
-## SAMPLE WORKFLOW (Windows)
-```bash
-# Step 1: View partitions
-mmls.exe C:\forensics\disk.dd
 
-# Step 2: View file system details
-fsstat.exe -o 2048 C:\forensics\disk.dd
-
-# Step 3: List files
-fls.exe -r -o 2048 C:\forensics\disk.dd
-
-# Step 4: Recover a file
-icat.exe -o 2048 C:\forensics\disk.dd 6 > C:\forensics\image.jpg
-```
 ## OUTPUT:
+**VIRTUAL BOX:**
 
-Disk Structure Analysis Results
+<img width="1805" height="1007" alt="image" src="https://github.com/user-attachments/assets/d7da8c10-b9a4-462d-a429-971e25b8fd74" />
 
 
-<img width="625" height="410" alt="lab 2 photo 1" src="https://github.com/user-attachments/assets/d8494076-30a7-42ec-bd77-b9904fbf660c" />
-<img width="518" height="461" alt="lab 2 photo 2" src="https://github.com/user-attachments/assets/ad792ff1-b6d5-489b-906f-05d6858fad0f" />
-<img width="637" height="462" alt="lab 2 photo 3" src="https://github.com/user-attachments/assets/c7e4e0ce-a898-412d-afd7-ac9ba8f156cf" />
-<img width="637" height="458" alt="photo 4" src="https://github.com/user-attachments/assets/7f3645fa-88fe-4567-ae9c-9b7c62c5482f" />
-<img width="629" height="456" alt="photo 5" src="https://github.com/user-attachments/assets/aa7a9aad-5905-4867-b3a9-38ea8b1c5e59" />
-<img width="529" height="442" alt="photo 6" src="https://github.com/user-attachments/assets/fdf06254-03d3-4f78-9f71-eacc12681fd0" />
-<img width="487" height="451" alt="photo 7" src="https://github.com/user-attachments/assets/1895b331-b841-44c1-9d5d-b9f4807adbf7" />
-<img width="422" height="450" alt="photo 8" src="https://github.com/user-attachments/assets/76fcfb24-47ad-4132-a05d-6d1ea1ba9861" />
-<img width="423" height="217" alt="photo 9" src="https://github.com/user-attachments/assets/ebff455a-a117-4ad4-aa6e-d88639c593c9" />
+**KALI LINUX:**
+
+<img width="1111" height="654" alt="image" src="https://github.com/user-attachments/assets/8df42c04-b791-4f52-87d5-d5c374b9f4d7" />
+
+
+
+**SLEUTH-KIT:**
+
+<img width="1280" height="800" alt="image" src="https://github.com/user-attachments/assets/45769f93-9dcf-4926-b397-29191efb5dce" />
+
+
 
 ## RESULT:
-The analysis was performed successfully using Sleuth Kit, and the disk structure was understood in detail.
+The setup and installation of VMware, Kali Linux, and Sleuth Kit was completed successfully.
